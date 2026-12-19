@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bible</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bible">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#17181a;--mut:#8a8f98;--ac:#4f46e5;--hl:#fff1a8;--ln:#f0f1f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e10;--fg:#e6e7ea;--mut:#7d828c;--ac:#a5b4fc;--hl:#4a3f1c;--ln:#1b1c20}}
+:root[data-theme="dark"]{--bg:#0d0e10;--fg:#e6e7ea;--mut:#7d828c;--ac:#a5b4fc;--hl:#4a3f1c;--ln:#1b1c20}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Albert Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:6px;padding:8px 12px}
+header .t{flex:1;text-align:left;font-weight:600;letter-spacing:-.01em;font-size:16px;background:none;border:0;padding:6px 0;cursor:pointer}
+.ib{background:var(--ln);border:0;border-radius:10px;min-width:38px;height:38px;cursor:pointer;font-size:14px;font-weight:500}
+main{max-width:640px;margin:0 auto;padding:48px 30px 40px}
+h1{margin:0 0 48px;font-weight:900;text-align:center;text-transform:uppercase;white-space:nowrap;line-height:1.2}
+h1 span{display:inline-block;background:var(--tg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.flow{margin:0;line-height:1.7;letter-spacing:-.003em}
+span.v{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+span.v.h{background:var(--hl);color:var(--hf,inherit)}
+sup{font-size:.58em;color:var(--mut);opacity:.55;margin-right:3px;font-weight:500}
+nav{display:flex;justify-content:space-between;margin-top:28px}
+.pl{margin:44px 0 24px;text-align:center;color:var(--mut);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:color .15s}
+.pl.rd{color:var(--fg)}
+section.ch+section.ch{margin-top:48px}
+#sw{display:none;grid-template-columns:repeat(2,22px);gap:12px;padding:6px 0 14px;justify-content:center}
+#sw.on{display:grid}
+#sw button{width:22px;height:22px;border-radius:50%;border:1px solid rgba(127,127,127,.35);padding:0;cursor:pointer}
+#sw button.cur{box-shadow:0 0 0 2px var(--mf,var(--fg))}
+main{transition:opacity .25s ease}
+main.fd{opacity:0}
+.plb{width:64px;height:3px;background:var(--ln);border-radius:2px;margin:0 auto 10px;overflow:hidden}
+.plb i{display:block;height:100%;width:0;background:var(--fg)}
+nav button{background:var(--ln);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;font-size:14px;font-weight:500}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 40px;display:none}
+#sheet.on{display:block}
+#sheet .in{max-width:640px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:12px 0 20px}
+.grid button{padding:12px 0;background:none;border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+select{width:100%;padding:10px;background:var(--bg);border:1px solid var(--ln);border-radius:8px}
+textarea{width:100%;height:110px;box-sizing:border-box;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:13px}
+h2{font-size:1em;color:var(--mut);margin:22px 0 8px;font-weight:normal;text-transform:uppercase;letter-spacing:.06em}
+.bm{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:12px 2px;cursor:pointer}
+.small{font-size:13px;color:var(--mut);line-height:1.5}
+#sc{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:15}
+#sc.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;bottom:0;left:0;width:min(26vw,95px);background:var(--mb,var(--bg));color:var(--mf,var(--fg));transition:transform .25s,background .2s;border:0;z-index:16;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 0 0;box-sizing:border-box}
+#dr.on{transform:none}
+#dr2{position:fixed;top:0;bottom:0;right:0;width:min(8.8vw,34px);background:var(--mb,var(--bg));color:var(--mf,var(--fg));transition:transform .25s,background .2s;border:0;z-index:16;transform:translateX(100%);transition:transform .25s;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#dr2.on{transform:none}
+#dr2 .dh{display:none}
+#dr2{display:flex;flex-direction:column;overflow:hidden}
+#dr2 .cg2{grid-template-columns:1fr;gap:0;padding:4px 3px 12px;flex:1;min-height:0;overflow-y:auto;position:relative;align-content:start}
+.ft{flex:none;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:row;align-items:center;justify-content:space-evenly}
+.bmb svg{width:26px;height:26px;display:block}
+.bmb{background:none;border:0;padding:12px 10px;cursor:pointer;color:inherit;display:block}
+.lgb{font-size:14px;font-weight:800;letter-spacing:.06em}
+#lg{order:1}#pc{order:2}#th{order:3}#bmb{order:4}
+#dr{display:flex;flex-direction:column;overflow:hidden}
+#bk{flex:1;min-height:0;overflow-y:auto;position:relative}
+#bp{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 24px 40px;display:none}
+#bp.on{display:block}
+#bpc,#bph{display:none}
+.sw2{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
+.sw2 .vb{position:relative;background:var(--bg);border-bottom:0;touch-action:pan-y;color:inherit}
+.del{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:#e5484d;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+#bp .in{max-width:640px;margin:0 auto}
+.vb{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:14px 2px;cursor:pointer;line-height:1.55}
+.vb b{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;background:var(--tg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.vb span{display:block;font-size:16px}
+#dr2 .cg2 button{font-size:11px;padding:11px 0;background:none;border-radius:0}
+#dr2 .cg2 button.cur{background:none;font-weight:700;font-size:13px}
+#dr2 .cg2{display:flex;flex-direction:column}
+#dr2 .cg2 button{flex:none}
+#dr2 .cg2 button:first-child{margin-top:auto}
+#dr2 .cg2 button:last-child{margin-bottom:auto}
+.dh{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 10px 10px}
+button.bk{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px 11px 20px;font-size:18px;line-height:1.15;cursor:pointer}
+button.bk.cur{font-weight:700}
+.tl{padding:4px 12px 8px 20px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.5;white-space:nowrap}
+.tl.nt{margin-top:26px}
+.gl{padding:14px 12px 4px 20px;font-size:12px;font-weight:500;opacity:.45}
+.tl+.gl{padding-top:2px}
+.cg2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 16px 12px}
+.cg2[hidden]{display:none}
+.cg2 button{padding:8px 0;background:var(--ln);border:0;border-radius:8px;cursor:pointer;font-size:14px}
+.cg2 button.cur{background:var(--hl)}
+.mo{display:block;margin:12px 10px 0;text-align:left;background:none;border:0;color:var(--mut);cursor:pointer;font-size:11px;padding:8px 0}
+.pri{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+
+<main id="m"></main>
+<div id="sc"></div>
+<aside id="dr"><div id="bk"></div><div class="ft"><button class="bmb" id="bmb" aria-label="Bookmarked verses"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button class="bmb" id="th" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="bmb lgb" id="lg" aria-label="Change language">EN</button><button class="bmb" id="pc" aria-label="Menu color"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></button></div></aside>
+<aside id="dr2"><div class="cg2" id="cl2"></div></aside>
+<div id="bp"><div class="in"><button class="ib" id="bpc" style="float:right" aria-label="Close">✕</button><h2 id="bph">Bookmarked verses</h2><div id="bpl"></div></div></div>
+<div id="sheet"><div class="in">
+  <button class="ib" id="cl" style="float:right">✕</button>
+  <h2>Book</h2><select id="bs"></select>
+  <h2>Chapter</h2><div class="grid" id="cg"></div>
+  <h2>Load your own text</h2>
+  <p class="small">Paste JSON like {"John":{"1":["verse 1 text","verse 2 text"]}}, or choose a .json file. It stays on this device. Use only text you have the right to use.</p>
+  <textarea id="ta" placeholder="Paste JSON here"></textarea>
+  <input type="file" id="ff" accept=".json,application/json"><br>
+  <button class="pri" id="ld">Load text</button> <button class="ib" id="rs" style="padding:0 12px">Reset to sample</button>
+  <p class="small" id="msg"></p>
+</div></div>
+<script>
+const SAMPLE={
+"Genesis":{"1":["In the beginning God created the heaven and the earth.","And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.","And God said, Let there be light: and there was light.","And God saw the light, that it was good: and God divided the light from the darkness.","And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.","And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.","And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so.","And God called the firmament Heaven. And the evening and the morning were the second day.","And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so.","And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good.","And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so.","And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good.","And the evening and the morning were the third day.","And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years:","And let them be for lights in the firmament of the heaven to give light upon the earth: and it was so.","And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also.","And God set them in the firmament of the heaven to give light upon the earth,","And to rule over the day and over the night, and to divide the light from the darkness: and God saw that it was good.","And the evening and the morning were the fourth day.","And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven.","And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good.","And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth.","And the evening and the morning were the fifth day.","And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.","And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.","And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.","So God created man in his own image, in the image of God created he him; male and female created he them.","And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.","And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat.","And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so.","And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day."]},
+"Psalms":{"1":["Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.","But his delight is in the law of the LORD; and in his law doth he meditate day and night.","And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season; his leaf also shall not wither; and whatsoever he doeth shall prosper.","The ungodly are not so: but are like the chaff which the wind driveth away.","Therefore the ungodly shall not stand in the judgment, nor sinners in the congregation of the righteous.","For the LORD knoweth the way of the righteous: but the way of the ungodly shall perish."],
+"23":["The LORD is my shepherd; I shall not want.","He maketh me to lie down in green pastures: he leadeth me beside the still waters.","He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.","Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.","Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.","Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."]}
+};
+const TX={
+es:{"Psalms":{"1":["Bienaventurado el varón que no anduvo en consejo de malos, Ni estuvo en camino de pecadores, Ni en silla de escarnecedores se ha sentado;","Antes en la ley de Jehová está su delicia, Y en su ley medita de día y de noche.","Y será como el árbol plantado junto á arroyos de aguas, Que da su fruto en su tiempo, Y su hoja no cae; Y todo lo que hace, prosperará.","No así los malos: Sino como el tamo que arrebata el viento.","Por tanto no se levantarán los malos en el juicio, Ni los pecadores en la congregación de los justos.","Porque Jehová conoce el camino de los justos; Mas la senda de los malos perecerá."],
+"23":["Salmo de David. Jehová es mi pastor; nada me faltará.","En lugares de delicados pastos me hará yacer: Junto á aguas de reposo me pastoreará.","Confortará mi alma; Guiaráme por sendas de justicia por amor de su nombre.","Aunque ande en valle de sombra de muerte, No temeré mal alguno; porque tú estarás conmigo: Tu vara y tu cayado me infundirán aliento.","Aderezarás mesa delante de mí, en presencia de mis angustiadores: Ungiste mi cabeza con aceite: mi copa está rebosando.","Ciertamente el bien y la misericordia me seguirán todos los días de mi vida: Y en la casa de Jehová moraré por largos días."]}},
+ru:{"Psalms":{"1":["Блажен муж, который не ходит на совет нечестивых и не стоит на пути грешных и не сидит в собрании развратителей,","но в законе Господа воля его, и о законе Его размышляет он день и ночь!","И будет он как дерево, посаженное при потоках вод, которое приносит плод свой во время свое, и лист которого не вянет; и во всем, что он ни делает, успеет.","Не так — нечестивые; но они — как прах, возметаемый ветром [с лица земли].","Потому не устоят нечестивые на суде, и грешники — в собрании праведных.","Ибо знает Господь путь праведных, а путь нечестивых погибнет."],
+"23":["Псалом Давида. Господь — Пастырь мой; я ни в чем не буду нуждаться:","Он покоит меня на злачных пажитях и водит меня к водам тихим,","подкрепляет душу мою, направляет меня на стези правды ради имени Своего.","Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной; Твой жезл и Твой посох — они успокаивают меня.","Ты приготовил предо мною трапезу в виду врагов моих; умастил елеем голову мою; чаша моя преисполнена.","Так, благость и милость [Твоя] да сопровождают меня во все дни жизни моей, и я пребуду в доме Господнем многие дни."]}}};
+const EB=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const ESB=['Génesis','Éxodo','Levítico','Números','Deuteronomio','Josué','Jueces','Rut','1 Samuel','2 Samuel','1 Reyes','2 Reyes','1 Crónicas','2 Crónicas','Esdras','Nehemías','Ester','Job','Salmos','Proverbios','Eclesiastés','Cantares','Isaías','Jeremías','Lamentaciones','Ezequiel','Daniel','Oseas','Joel','Amós','Abdías','Jonás','Miqueas','Nahúm','Habacuc','Sofonías','Hageo','Zacarías','Malaquías','Mateo','Marcos','Lucas','Juan','Hechos','Romanos','1 Corintios','2 Corintios','Gálatas','Efesios','Filipenses','Colosenses','1 Tesalonicenses','2 Tesalonicenses','1 Timoteo','2 Timoteo','Tito','Filemón','Hebreos','Santiago','1 Pedro','2 Pedro','1 Juan','2 Juan','3 Juan','Judas','Apocalipsis'];
+const RUB=['Бытие','Исход','Левит','Числа','Второзаконие','Иисус Навин','Судьи','Руфь','1 Царств','2 Царств','3 Царств','4 Царств','1 Паралипоменон','2 Паралипоменон','Ездра','Неемия','Есфирь','Иов','Псалтирь','Притчи','Екклесиаст','Песня песней','Исаия','Иеремия','Плач Иеремии','Иезекииль','Даниил','Осия','Иоиль','Амос','Авдий','Иона','Михей','Наум','Аввакум','Софония','Аггей','Захария','Малахия','От Матфея','От Марка','От Луки','От Иоанна','Деяния','Римлянам','1 Коринфянам','2 Коринфянам','Галатам','Ефесянам','Филиппийцам','Колоссянам','1 Фессалоникийцам','2 Фессалоникийцам','1 Тимофею','2 Тимофею','Титу','Филимону','Евреям','Иакова','1 Петра','2 Петра','1 Иоанна','2 Иоанна','3 Иоанна','Иуды','Откровение'];
+const NM={es:Object.fromEntries(EB.map((b,i)=>[b,ESB[i]])),ru:Object.fromEntries(EB.map((b,i)=>[b,RUB[i]]))};
+const UI={en:{p:'← Previous',n:'Next →',bh:'Bookmarked verses',bx:'Tap any verse while reading to bookmark it. Your marked verses will show up here.'},es:{p:'← Anterior',n:'Siguiente →',bh:'Versículos marcados',bx:'Toca cualquier versículo mientras lees para marcarlo. Tus versículos marcados aparecerán aquí.'},ru:{p:'← Назад',n:'Далее →',bh:'Закладки',bx:'Нажмите на любой стих во время чтения, чтобы добавить его в закладки. Отмеченные стихи появятся здесь.'}};
+const $=id=>document.getElementById(id);
+let B=SAMPLE,S={b:'Psalms',c:'23',fs:20,th:'',hl:{},bm:[]};
+try{const t=localStorage.getItem('pbtext');if(t)B=JSON.parse(t)}catch(e){}
+try{Object.assign(S,JSON.parse(localStorage.getItem('pb')||'{}'))}catch(e){}
+let EN=B;if(S.lg&&TX[S.lg])B=TX[S.lg];else S.lg='en';
+const u=()=>UI[S.lg]||UI.en,nm=b=>(NM[S.lg]||{})[b]||b;
+function cn(b,c){return c}
+const save=()=>{try{localStorage.setItem('pb',JSON.stringify(S))}catch(e){}};
+const books=()=>Object.keys(B);
+const chaps=b=>Object.keys(B[b]||{}).sort((x,y)=>x-y);
+function valid(){if(!B[S.b]){S.b=books()[0]}if(!B[S.b][S.c]){S.c=chaps(S.b)[0]}}
+const G=(a,b,c)=>'linear-gradient(180deg,'+a+','+b+' 55%,'+c+')';
+const MC={red:[[G('#f4b6a8','#eb9aa0','#e48fae'),'#4a1b17'],[G('#a65a50','#9a5060','#8a4a68'),'#fff0ee']],orange:[[G('#f8cf9a','#f2b07f','#ec9a7a'),'#4a2a0c'],[G('#a8703f','#9e5f43','#8e5048'),'#fff3e6']],yellow:[[G('#f7e59a','#f2cf7c','#edb873'),'#453707'],[G('#9e8738','#97713a','#8c5f3c'),'#fff8de']],green:[[G('#cfe6b4','#a9d4ae','#8fc6b7'),'#1d3d20'],[G('#5f8250','#4f7a5e','#3f6f6a'),'#eaf6ea']],blue:[[G('#b9dcef','#a5c2ea','#a7aee6'),'#16304d'],[G('#4f7c9e','#52689e','#5a5a9a'),'#e9f1fb']],purple:[[G('#e1c3e8','#c7b2e8','#aab0e6'),'#2e1f50'],[G('#7c5f9e','#6a5f9e','#5a649a'),'#f1ecfb']],pink:[[G('#f6c3d4','#eeb0c9','#e3a9d9'),'#4a1a2f'],[G('#a85a78','#9a5682','#87578e'),'#fdebf2']]};
+const VT={red:[G('#ef4444','#e11d48','#db2777'),G('#f87171','#fb7185','#f472b6')],orange:[G('#fb923c','#f97316','#ef4444'),G('#fdba74','#fb923c','#f87171')],yellow:[G('#eab308','#f59e0b','#f97316'),G('#fde047','#facc15','#fb923c')],green:[G('#22c55e','#16a34a','#0d9488'),G('#86efac','#4ade80','#2dd4bf')],blue:[G('#3b82f6','#2563eb','#6366f1'),G('#93c5fd','#60a5fa','#818cf8')],purple:[G('#a855f7','#8b5cf6','#6366f1'),G('#d8b4fe','#c084fc','#a78bfa')],pink:[G('#ec4899','#db2777','#c026d3'),G('#f9a8d4','#f472b6','#e879f9')]};
+function theme(){const r=document.documentElement;S.th?r.setAttribute('data-theme',S.th):r.removeAttribute('data-theme');const dk=S.th==='dark'||(!S.th&&matchMedia('(prefers-color-scheme:dark)').matches),c=MC[S.mc]||MC.red;r.style.setProperty('--mb',c[0][0]);r.style.setProperty('--mf',c[0][1]);const vk=MC[S.mc]?S.mc:'red';r.style.setProperty('--tg',VT[vk][dk?1:0].replace('180deg','90deg'));r.style.setProperty('--hl',c[0][0].match(/#[0-9a-f]{6}/gi)[1]);r.style.setProperty('--hf',c[0][1])}
+function render(){
+  valid();theme();$('lg').textContent=S.lg.toUpperCase();document.documentElement.lang=S.lg;
+  const m=$('m');m.style.fontSize='18px';m.innerHTML='';LAST=null;sec(S.b,S.c);fill();save();
+}
+function sec(b,c){const m=$('m'),w=document.createElement('section');w.className='ch';
+  const h=document.createElement('h1'),hs=document.createElement('span');hs.textContent=nm(b)+' '+cn(b,c);h.appendChild(hs);w.appendChild(h);
+  const fl=document.createElement('p');fl.className='flow';
+  B[b][c].forEach((t,i)=>{if(!t)return;
+    const k=b+' '+c+':'+(i+1),p=document.createElement('span');
+    p.className='v'+(S.hl[k]?' h':'');p.id='v'+(i+1);
+    const s=document.createElement('sup');s.textContent=i+1;
+    p.appendChild(s);p.appendChild(document.createTextNode(t));
+    p.onclick=()=>{S.hl[k]?delete S.hl[k]:S.hl[k]=1;p.classList.toggle('h');save()};
+    fl.appendChild(p);fl.appendChild(document.createTextNode(' '))});
+  w.appendChild(fl);w.dataset.b=b;w.dataset.c=c;m.appendChild(w);fit1(h);LAST=[b,c];
+}
+function fit(){document.querySelectorAll('#m h1').forEach(fit1)}
+function fit1(h){const s=h&&h.firstChild;if(!s)return;const W=h.clientWidth*.45,n=s.textContent.length;if(n<2||!W)return;let ls=0;for(let fs=14;fs<=22;fs++){h.style.fontSize=fs+'px';s.style.letterSpacing='0';s.style.marginRight='0';const w=s.getBoundingClientRect().width;ls=Math.max(0,(W-w)/(n-1));if(ls<=.3*fs)break}s.style.letterSpacing=ls+'px';s.style.marginRight=(-ls)+'px'}
+addEventListener('resize',fit);
+try{document.fonts.ready.then(fit)}catch(e){}
+function nxt(b=S.b,c=S.c){const bs=books(),cs=chaps(b),i=cs.indexOf(c);if(i<cs.length-1)return[b,cs[i+1]];const j=bs.indexOf(b);return j<bs.length-1?[bs[j+1],chaps(bs[j+1])[0]]:null}
+function step(d){
+  const bs=books(),cs=chaps(S.b);let i=cs.indexOf(S.c)+d;
+  if(i>=0&&i<cs.length)S.c=cs[i];
+  else{let j=bs.indexOf(S.b)+d;if(j<0||j>=bs.length)return;S.b=bs[j];const c2=chaps(S.b);S.c=d>0?c2[0]:c2[c2.length-1]}
+  render();top0()}
+function top0(){scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
+let LAST=null,sq=0;
+function fill(){let g=0;while(LAST&&document.documentElement.scrollHeight<scrollY+innerHeight*3&&g++<8){const n=nxt(LAST[0],LAST[1]);if(!n){LAST=null;break}sec(n[0],n[1])}}
+addEventListener('scroll',()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;fill();let cur=null;for(const w of document.querySelectorAll('#m section.ch')){if(w.getBoundingClientRect().top<=innerHeight*.35)cur=w;else break}if(cur&&(cur.dataset.b!==S.b||cur.dataset.c!==S.c)){S.b=cur.dataset.b;S.c=cur.dataset.c;save()}})},{passive:true});
+let gb=0;function goNext(){if(gb)return;gb=1;const m=$('m');m.classList.add('fd');setTimeout(()=>{step(1);requestAnimationFrame(()=>{m.classList.remove('fd');gb=0})},380)}
+function open_(){
+  $('bs').innerHTML=books().map(b=>'<option>'+b+'</option>').join('');$('bs').value=S.b;grid();
+  $('sheet').classList.add('on')}
+function grid(){
+  const b=$('bs').value;$('cg').innerHTML='';
+  chaps(b).forEach(c=>{const x=document.createElement('button');x.textContent=c;x.onclick=()=>{S.b=b;S.c=c;$('sheet').classList.remove('on');render();scrollTo(0,0)};$('cg').appendChild(x)})}
+function bl(){
+  $('bl').innerHTML=S.bm.length?'':'<p class="small">Tap ☆ at the top to bookmark a chapter.</p>';
+  S.bm.forEach(r=>{const x=document.createElement('button');x.className='bm';x.textContent=r;
+    x.onclick=()=>{const i=r.lastIndexOf(' ');S.b=r.slice(0,i);S.c=r.slice(i+1);$('sheet').classList.remove('on');render();scrollTo(0,0)};$('bl').appendChild(x)})}
+function load(txt){
+  try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!Object.keys(o).length)throw 0;
+    B=EN=o;S.lg='en';try{localStorage.setItem('pbtext',txt)}catch(e){$('msg').textContent='Loaded, but it is too large to remember after you close the page.'}
+    S.b=Object.keys(o)[0];S.c='1';S.hl={};render();$('sheet').classList.remove('on')}
+  catch(e){$('msg').textContent='That didn’t look like valid Bible JSON.'}}
+const dr=$('dr'),dr2=$('dr2'),sc=$('sc');
+function dw(){const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:18px;font-weight:700';document.body.appendChild(s);let w=0;for(const n of EB.concat(ESB,RUB)){s.textContent=n;w=Math.max(w,s.getBoundingClientRect().width)}s.remove();if(w)dr.style.width=Math.min(Math.ceil(w+34),innerWidth*.88)+'px'}
+dw();try{document.fonts.ready.then(dw)}catch(e){}
+function dopen(){dw();dl();dr.classList.add('on');sc.classList.add('on');const c=dr.querySelector('.cur'),g=$('bk');if(c)g.scrollTop=Math.max(0,c.offsetTop-160)}
+function copen(){cl();dr2.classList.add('on');sc.classList.add('on');const c=dr2.querySelector('.cur'),g=$('cl2');if(c)g.scrollTop=Math.max(0,c.offsetTop-120)}
+function dclose(){dr.classList.remove('on');dr2.classList.remove('on');sc.classList.remove('on')}
+const GR={Genesis:0,Joshua:1,Job:2,Isaiah:3,Hosea:4,Matthew:5,Acts:6,Romans:7,Hebrews:8,Revelation:9};
+const GN={en:['Law','History','Wisdom','Major Prophets','Minor Prophets','Gospels','History','Letters of Paul','General Letters','Prophecy'],es:['Ley','Historia','Sabiduría','Profetas mayores','Profetas menores','Evangelios','Historia','Cartas de Pablo','Cartas generales','Profecía'],ru:['Закон','История','Мудрость','Большие пророки','Малые пророки','Евангелия','История','Послания Павла','Соборные послания','Пророчество']};
+const TL={en:['Old Testament','New Testament'],es:['Antiguo Testamento','Nuevo Testamento'],ru:['Ветхий Завет','Новый Завет']};
+function dl(){const L=$('bk');L.innerHTML='';books().forEach(b=>{if(b in GR){const g=document.createElement('div');g.className='gl';g.textContent=(GN[S.lg]||GN.en)[GR[b]];L.appendChild(g)}const r=document.createElement('button');r.className='bk'+(b===S.b?' cur':'');r.textContent=nm(b);r.onclick=()=>{if(b!==S.b){S.b=b;S.c=chaps(b)[0]}dclose();render();scrollTo(0,0)};L.appendChild(r)})}
+function cl(){const G=$('cl2');G.innerHTML='';chaps(S.b).forEach(c=>{const x=document.createElement('button');x.textContent=cn(S.b,c);if(c===S.c)x.className='cur';x.onclick=()=>{S.c=c;dclose();render();scrollTo(0,0)};G.appendChild(x)})}
+let tx=0,ty=0,bt=0;
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;bt=$('bp').scrollTop},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if($('bp').classList.contains('on')){if(SWG){SWG=0;return}if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('bp').classList.remove('on');dopen()}return}if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;if($('sheet').classList.contains('on'))return;const lo=dr.classList.contains('on'),ro=dr2.classList.contains('on');if(dx>0){ro?dclose():lo||dopen()}else{lo?dclose():ro||copen()}},{passive:true});
+const PT=110;let py=0,arm=0,pp=0,wa=0,wt=0;
+const atB=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+function pset(v){pp=v;const f=$('plf'),q=$('pl');if(!f)return;f.style.width=Math.min(v,1)*100+'%';q.classList.toggle('rd',v>=1)}
+addEventListener('touchstart',e=>{py=e.touches[0].clientY;arm=atB()&&!dr.classList.contains('on')&&!dr2.classList.contains('on')&&!$('bp').classList.contains('on');pset(0)},{passive:true});
+addEventListener('touchmove',e=>{if(!arm)return;const d=py-e.touches[0].clientY;pset(d>0?d/PT:0)},{passive:true});
+addEventListener('touchend',()=>{const go=arm&&pp>=1&&$('pl');arm=0;pset(0);if(go)goNext()},{passive:true});
+addEventListener('wheel',e=>{if(e.deltaY<=0||!atB()||!$('pl')){wa=0;pset(0);return}wa+=e.deltaY;clearTimeout(wt);wt=setTimeout(()=>{wa=0;pset(0)},500);pset(wa/400);if(wa>=400){wa=0;pset(0);goNext()}},{passive:true});
+let SWG=0;const DEL={en:'Remove',es:'Quitar',ru:'Удалить'};
+function rowify(x,r,L){const w=document.createElement('div');w.className='sw2';const d=document.createElement('button');d.className='del';d.textContent=DEL[S.lg]||DEL.en;w.appendChild(d);w.appendChild(x);L.appendChild(w);
+let sx=0,sy=0,base=0,pos=0,dg=null,op=false;
+const set=(v,a)=>{pos=v;x.style.transition=a?'transform .2s':'none';x.style.transform='translateX('+v+'px)'};
+const kill=()=>{for(let n=r.s;n<=r.e;n++){delete S.hl[r.b+' '+r.c+':'+n];document.querySelectorAll('#m section.ch').forEach(c=>{if(c.dataset.b===r.b&&c.dataset.c===r.c){const v=c.querySelector('#v'+n);if(v)v.classList.remove('h')}})}save();set(-w.offsetWidth,1);w.style.height=w.offsetHeight+'px';requestAnimationFrame(()=>{w.style.transition='height .22s ease .15s,opacity .22s ease .15s';w.style.height='0';w.style.opacity='0'});setTimeout(()=>{w.remove();if(!L.querySelector('.sw2')){const p=document.createElement('p');p.className='small';p.textContent=u().bx;L.appendChild(p)}},420)};
+d.onclick=kill;
+x.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;base=op?-88:0;dg=null},{passive:true});
+x.addEventListener('touchmove',e=>{const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(dg===null&&(Math.abs(dx)>8||Math.abs(dy)>8))dg=Math.abs(dx)>Math.abs(dy);if(!dg)return;if(dx<0||base<0){SWG=1;e.preventDefault();set(Math.min(0,base+dx))}},{passive:false});
+x.addEventListener('touchend',()=>{if(!dg||!SWG)return;if(pos<-w.offsetWidth*.5){kill();return}op=pos<-44;set(op?-88:0,1)});
+x.onclick=()=>{if(op){op=false;set(0,1);return}$('bp').classList.remove('on');S.b=r.b;S.c=r.c;render();const e=document.getElementById('v'+r.s);e?e.scrollIntoView({block:'center'}):scrollTo(0,0)}}
+function bpo(){dclose();$('bph').textContent=u().bh;const L=$('bpl');L.innerHTML='';const ks=[];for(const b of books())for(const c of chaps(b))B[b][c].forEach((t,i)=>{if(!S.hl[b+' '+c+':'+(i+1)])return;const l=ks[ks.length-1];if(l&&l.b===b&&l.c===c&&l.e===i){l.e=i+1;l.t.push(t)}else ks.push({b:b,c:c,s:i+1,e:i+1,t:[t]})});if(!ks.length){const p=document.createElement('p');p.className='small';p.textContent=u().bx;L.appendChild(p)}ks.forEach(r=>{const x=document.createElement('button');x.className='vb';const h=document.createElement('b');h.textContent=nm(r.b)+' '+cn(r.b,r.c)+':'+(r.s===r.e?r.s:r.s+'–'+r.e);const s=document.createElement('span');s.textContent=r.t.join(' ');x.appendChild(h);x.appendChild(s);rowify(x,r,L)});$('bp').classList.add('on')}
+$('bmb').onclick=bpo;$('bpc').onclick=()=>$('bp').classList.remove('on');
+sc.onclick=dclose;$('cl').onclick=()=>$('sheet').classList.remove('on');
+$('bs').onchange=grid;
+$('th').onclick=()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark'||(!S.th&&matchMedia('(prefers-color-scheme:dark)').matches);S.th=dark?'light':'dark';theme();save()};
+$('pc').onclick=()=>{const o=Object.keys(MC),i=o.indexOf(MC[S.mc]?S.mc:'red');S.mc=o[(i+1)%o.length];theme();save()};
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme)}catch(e){}
+$('lg').onclick=()=>{const o=['en','es','ru'];S.lg=o[(o.indexOf(S.lg)+1)%3];$('lg').textContent=S.lg.toUpperCase();save();if(LD[S.lg]){B=S.lg==='en'?EN:TX[S.lg];render()}else{$('m').innerHTML=LDG;want(S.lg)}dl()};
+$('ld').onclick=()=>$('ta').value.trim()&&load($('ta').value);
+$('ff').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+$('rs').onclick=()=>{try{localStorage.removeItem('pbtext')}catch(e){}B=EN=SAMPLE;S.lg='en';S.b='Psalms';S.c='23';render();$('sheet').classList.remove('on')};
+const LDG='<p class="small" style="text-align:center;margin-top:40vh">…</p>',SRC={en:'bsb.json',es:'es.json',ru:'ru.json'},LD={},GOT={};
+function want(l){if(GOT[l])return;GOT[l]=1;fetch(SRC[l]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(l==='en')EN=d;else TX[l]=d;LD[l]=1;if(S.lg===l){B=d;render();if(dr.classList.contains('on'))dl()}}).catch(()=>{GOT[l]=0;LD[l]=1;if(S.lg===l){B=l==='en'?EN:TX[l];render()}})}
+theme();$('m').innerHTML=LDG;want(S.lg);
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
