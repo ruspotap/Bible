@@ -65,11 +65,11 @@ h2{font-size:1em;color:var(--mut);margin:22px 0 8px;font-weight:normal;text-tran
 #dr2 .dh{display:none}
 #dr2{display:flex;flex-direction:column;overflow:hidden}
 #dr2 .cg2{grid-template-columns:1fr;gap:0;padding:4px 3px 12px;flex:1;min-height:0;overflow-y:auto;position:relative;align-content:start}
-.ft{flex:none;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:row;align-items:center;justify-content:center;gap:2px}
+.ft{flex:none;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,40px);justify-content:center;gap:10px}
 .bmb svg{width:26px;height:26px;display:block}
-.bmb{background:none;border:0;padding:9.6px 7.2px;cursor:pointer;color:inherit;display:block}
+.bmb{background:none;border:0;padding:0;width:40px;height:40px;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center}
 .lgb{font-size:14px;font-weight:800;letter-spacing:.06em}
-#lg{order:1}#pc{order:2}#th{order:3}#bmb{order:4}
+#bmb{order:1}#lg{order:4}#pc{order:5}#th{order:6}
 #dr{display:flex;flex-direction:column;overflow:hidden}
 #bk{flex:1;min-height:0;overflow-y:auto;position:relative}
 #bp{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 24px 40px;display:none}
@@ -81,7 +81,26 @@ h2{font-size:1em;color:var(--mut);margin:22px 0 8px;font-weight:normal;text-tran
 #sq{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:0;border-radius:12px;background:var(--ln);color:var(--fg);outline:none;-webkit-appearance:none;appearance:none}
 #sn{margin:12px 2px 4px}
 #sl mark{background:var(--hl);color:var(--hf,inherit);border-radius:3px;padding:0 1px}
-#sb{order:5}
+#sb{order:2}#pr{order:3}
+.mk{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:18px 0 0 auto;padding:0;border:1.5px solid var(--ln);border-radius:50%;background:none;color:var(--mut);font:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.mk.on{color:var(--hf,var(--fg));background:var(--hl);border-color:transparent}
+#dr2 .cg2 button{position:relative}
+#dr2 .cg2 button.rd::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.55}
+#pp{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 24px 40px;display:none}
+#pp.on{display:block}
+#pp .in{max-width:640px;margin:0 auto}
+.pv{display:inline-block;font-size:56px;font-weight:900;line-height:1.05;margin:6px 0 6px;background:var(--tg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pbar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--tg);border-radius:3px}
+.pgl{font-size:12px;font-weight:600;opacity:.5;margin:26px 0 4px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) 72px 48px;align-items:center;gap:12px;width:100%;background:none;border:0;padding:10px 0;font:inherit;font-size:16px;text-align:left;cursor:pointer;color:inherit}
+.pb .pbar{height:4px}
+.pb small{font-size:12px;color:var(--mut);text-align:right}
+.pb.done{font-weight:700}
+.gbx{margin:22px 0 4px;padding:16px;border-radius:14px;background:var(--ln)}
+.grow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+#gd{font:inherit;font-size:16px;border:0;border-radius:10px;padding:6px 10px;min-height:36px;background:var(--bg);color:var(--fg);-webkit-appearance:none;appearance:none}
+.gbig{font-size:24px;font-weight:800;line-height:1.2;margin-top:14px}
 .sw2{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
 .sw2 .vb{position:relative;background:var(--bg);border-bottom:0;touch-action:pan-y;color:inherit}
 .del{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:#e5484d;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
@@ -114,9 +133,10 @@ button.bk.cur{font-weight:700}
 
 <main id="m"></main>
 <div id="sc"></div>
-<aside id="dr"><div id="bk"></div><div class="ft"><button class="bmb" id="bmb" aria-label="Bookmarked verses"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button class="bmb" id="th" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="bmb lgb" id="lg" aria-label="Change language">EN</button><button class="bmb" id="pc" aria-label="Menu color"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></button><button class="bmb" id="sb" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div></aside>
+<aside id="dr"><div id="bk"></div><div class="ft"><button class="bmb" id="bmb" aria-label="Bookmarked verses"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button class="bmb" id="th" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="bmb lgb" id="lg" aria-label="Change language">EN</button><button class="bmb" id="pc" aria-label="Menu color"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></button><button class="bmb" id="sb" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button><button class="bmb" id="pr" aria-label="Reading progress"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg></button></div></aside>
 <aside id="dr2"><div class="cg2" id="cl2"></div></aside>
 <div id="bp"><div class="in"><button class="ib" id="bpc" style="float:right" aria-label="Close">✕</button><h2 id="bph">Bookmarked verses</h2><div id="bpl"></div></div></div>
+<div id="pp"><div class="in"><div id="pph"></div><div id="ppl"></div></div></div>
 <div id="sp"><div class="in"><input id="sq" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the Bible"><p class="small" id="sn"></p><div id="sl"></div></div></div>
 <div id="sheet"><div class="in">
   <button class="ib" id="cl" style="float:right">✕</button>
@@ -174,7 +194,7 @@ function sec(b,c){const m=$('m'),w=document.createElement('section');w.className
     p.appendChild(s);p.appendChild(document.createTextNode(t));
     p.onclick=()=>{S.hl[k]?delete S.hl[k]:S.hl[k]=1;p.classList.toggle('h');save()};
     fl.appendChild(p);fl.appendChild(document.createTextNode(' '))});
-  w.appendChild(fl);w.dataset.b=b;w.dataset.c=c;m.appendChild(w);fit1(h);LAST=[b,c];
+  w.appendChild(fl);{S.rd=S.rd||{};const k=rk(b,c),mk=document.createElement('button');mk.className='mk';const sy=()=>{const on=!!S.rd[k];mk.classList.toggle('on',on);mk.textContent='✓';mk.setAttribute('aria-label',(PRT[S.lg]||PRT.en)[on?3:2]);mk.setAttribute('aria-pressed',String(on))};sy();mk.onclick=()=>{S.rd[k]?delete S.rd[k]:S.rd[k]=Date.now();save();sy()};w.appendChild(mk)}w.dataset.b=b;w.dataset.c=c;m.appendChild(w);fit1(h);LAST=[b,c];
 }
 function fit(){document.querySelectorAll('#m h1').forEach(fit1)}
 function fit1(h){const s=h&&h.firstChild;if(!s)return;const W=h.clientWidth*.45,n=s.textContent.length;if(n<2||!W)return;let ls=0;for(let fs=14;fs<=22;fs++){h.style.fontSize=fs+'px';s.style.letterSpacing='0';s.style.marginRight='0';const w=s.getBoundingClientRect().width;ls=Math.max(0,(W-w)/(n-1));if(ls<=.3*fs)break}s.style.letterSpacing=ls+'px';s.style.marginRight=(-ls)+'px'}
@@ -216,14 +236,14 @@ const GR={Genesis:0,Joshua:1,Job:2,Isaiah:3,Hosea:4,Matthew:5,Acts:6,Romans:7,He
 const GN={en:['Law','History','Wisdom','Major Prophets','Minor Prophets','Gospels','History','Letters of Paul','General Letters','Prophecy'],es:['Ley','Historia','Sabiduría','Profetas mayores','Profetas menores','Evangelios','Historia','Cartas de Pablo','Cartas generales','Profecía'],ru:['Закон','История','Мудрость','Большие пророки','Малые пророки','Евангелия','История','Послания Павла','Соборные послания','Пророчество']};
 const TL={en:['Old Testament','New Testament'],es:['Antiguo Testamento','Nuevo Testamento'],ru:['Ветхий Завет','Новый Завет']};
 function dl(){const L=$('bk');L.innerHTML='';books().forEach(b=>{if(b in GR){const g=document.createElement('div');g.className='gl';g.textContent=(GN[S.lg]||GN.en)[GR[b]];L.appendChild(g)}const r=document.createElement('button');r.className='bk'+(b===S.b?' cur':'');r.textContent=nm(b);r.onclick=()=>{if(b!==S.b){S.b=b;S.c=chaps(b)[0]}dclose();render();scrollTo(0,0)};L.appendChild(r)})}
-function cl(){const G=$('cl2');G.innerHTML='';chaps(S.b).forEach(c=>{const x=document.createElement('button');x.textContent=cn(S.b,c);if(c===S.c)x.className='cur';x.onclick=()=>{S.c=c;dclose();render();scrollTo(0,0)};G.appendChild(x)})}
+function cl(){const G=$('cl2');G.innerHTML='';chaps(S.b).forEach(c=>{const x=document.createElement('button');x.textContent=cn(S.b,c);if(c===S.c)x.className='cur';if(S.rd&&S.rd[S.b+' '+c])x.classList.add('rd');x.onclick=()=>{S.c=c;dclose();render();scrollTo(0,0)};G.appendChild(x)})}
 let tx=0,ty=0,bt=0;
-addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;bt=($('sp').classList.contains('on')?$('sp'):$('bp')).scrollTop},{passive:true});
-addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if($('sp').classList.contains('on')){if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('sp').classList.remove('on');$('sq').blur();dopen()}return}if($('bp').classList.contains('on')){if(SWG){SWG=0;return}if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('bp').classList.remove('on');dopen()}return}if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;if($('sheet').classList.contains('on'))return;const lo=dr.classList.contains('on'),ro=dr2.classList.contains('on');if(dx>0){ro?dclose():lo||dopen()}else{lo?dclose():ro||copen()}},{passive:true});
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;bt=(['sp','pp','bp'].map($).find(e=>e.classList.contains('on'))||$('bp')).scrollTop},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if($('pp').classList.contains('on')){if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('pp').classList.remove('on');dopen()}return}if($('sp').classList.contains('on')){if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('sp').classList.remove('on');$('sq').blur();dopen()}return}if($('bp').classList.contains('on')){if(SWG){SWG=0;return}if((dx>60&&dx>2*Math.abs(dy))||(dy>80&&dy>2*Math.abs(dx)&&bt<=0)){$('bp').classList.remove('on');dopen()}return}if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;if($('sheet').classList.contains('on'))return;const lo=dr.classList.contains('on'),ro=dr2.classList.contains('on');if(dx>0){ro?dclose():lo||dopen()}else{lo?dclose():ro||copen()}},{passive:true});
 const PT=110;let py=0,arm=0,pp=0,wa=0,wt=0;
 const atB=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
 function pset(v){pp=v;const f=$('plf'),q=$('pl');if(!f)return;f.style.width=Math.min(v,1)*100+'%';q.classList.toggle('rd',v>=1)}
-addEventListener('touchstart',e=>{py=e.touches[0].clientY;arm=atB()&&!dr.classList.contains('on')&&!dr2.classList.contains('on')&&!$('bp').classList.contains('on')&&!$('sp').classList.contains('on');pset(0)},{passive:true});
+addEventListener('touchstart',e=>{py=e.touches[0].clientY;arm=atB()&&!dr.classList.contains('on')&&!dr2.classList.contains('on')&&!$('bp').classList.contains('on')&&!$('sp').classList.contains('on')&&!$('pp').classList.contains('on');pset(0)},{passive:true});
 addEventListener('touchmove',e=>{if(!arm)return;const d=py-e.touches[0].clientY;pset(d>0?d/PT:0)},{passive:true});
 addEventListener('touchend',()=>{const go=arm&&pp>=1&&$('pl');arm=0;pset(0);if(go)goNext()},{passive:true});
 addEventListener('wheel',e=>{if(e.deltaY<=0||!atB()||!$('pl')){wa=0;pset(0);return}wa+=e.deltaY;clearTimeout(wt);wt=setTimeout(()=>{wa=0;pset(0)},500);pset(wa/400);if(wa>=400){wa=0;pset(0);goNext()}},{passive:true});
@@ -250,6 +270,27 @@ x.onclick=()=>{$('sp').classList.remove('on');$('sq').blur();S.b=r[0];S.c=r[1];r
 if(hits.length>300){const p=document.createElement('p');p.className='small';p.textContent='+ '+(hits.length-300).toLocaleString();L.appendChild(p)}}
 function spo(){dclose();$('sq').placeholder=(SQ[S.lg]||SQ.en)[0];$('sp').classList.add('on');$('sq').focus();if($('sq').value)srun()}
 $('sb').onclick=spo;$('sq').addEventListener('input',()=>{clearTimeout(stm);stm=setTimeout(srun,200)});
+const PRT={en:['chapters read','of','Mark as read','Read'],es:['capítulos leídos','de','Marcar como leído','Leído'],ru:['глав прочитано','из','Отметить прочитанным','Прочитано']};
+const rk=(b,c)=>b+' '+c;
+if(!S.gd){const n=new Date(),g=new Date(n.getFullYear(),n.getMonth(),n.getDate()+363),z=x=>String(x).padStart(2,'0');S.gd=g.getFullYear()+'-'+z(g.getMonth()+1)+'-'+z(g.getDate());save()}
+const GLT={en:{f:'Finish by',pw:'chapters a week',wl:'weeks left',wk:'week left',tg:'chapters to go',tw:'read this week',set:'Set a finish date to see your weekly pace.',past:'Your finish date has passed. Pick a new one to see your pace.',done:'You\u2019ve read every chapter!'},es:{f:'Terminar el',pw:'capítulos por semana',wl:'semanas restantes',wk:'semana restante',tg:'capítulos por leer',tw:'leídos esta semana',set:'Elige una fecha para ver tu ritmo semanal.',past:'Tu fecha ya pasó. Elige otra para ver tu ritmo.',done:'¡Has leído todos los capítulos!'},ru:{f:'Закончить к',pw:'глав в неделю',wl:'нед. осталось',wk:'неделя осталась',tg:'глав осталось',tw:'прочитано на этой неделе',set:'Выберите дату, чтобы увидеть недельный темп.',past:'Эта дата уже прошла. Выберите новую.',done:'Вы прочитали все главы!'}};
+function ppo(){dclose();S.rd=S.rd||{};const T=PRT[S.lg]||PRT.en,L=$('ppl'),H=$('pph');L.innerHTML='';H.innerHTML='';let tot=0,rd=0;const rows=[];
+for(const b of books()){const cs=chaps(b),n=cs.filter(c=>S.rd[rk(b,c)]).length;tot+=cs.length;rd+=n;rows.push([b,cs,n])}
+const v=document.createElement('div');v.className='pv';v.textContent=(tot?Math.round(rd/tot*100):0)+'%';
+const sub=document.createElement('p');sub.className='small';sub.style.margin='0 0 14px';sub.textContent=rd.toLocaleString()+' '+T[1]+' '+tot.toLocaleString()+' '+T[0];
+const bar=document.createElement('div');bar.className='pbar';const bi=document.createElement('i');bi.style.width=(tot?rd/tot*100:0)+'%';bar.appendChild(bi);H.appendChild(v);H.appendChild(sub);H.appendChild(bar);
+{const G=GLT[S.lg]||GLT.en,box=document.createElement('div');box.className='gbx';
+const lab=document.createElement('label');lab.className='grow';const ls=document.createElement('span');ls.textContent=G.f;const inp=document.createElement('input');inp.type='date';inp.id='gd';inp.value=S.gd||'';lab.appendChild(ls);lab.appendChild(inp);box.appendChild(lab);
+const big=document.createElement('div');big.className='gbig';const s2=document.createElement('p');s2.className='small';s2.style.margin='6px 0 0';box.appendChild(big);box.appendChild(s2);
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),ws=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-((t0.getDay()+6)%7)).getTime();let tw=0;for(const k in S.rd){if(S.rd[k]>=ws)tw++}
+const left=tot-rd;
+const calc=()=>{big.textContent='';s2.textContent='';big.style.display='none';if(!left){big.style.display='';big.textContent=G.done;return}if(!S.gd){s2.textContent=G.set;return}const q=S.gd.split('-').map(Number),gdt=new Date(q[0],q[1]-1,q[2]),days=Math.round((gdt-t0)/864e5)+1;if(!(days>=1)){s2.textContent=G.past;return}const wl=Math.max(1,Math.ceil(days/7)),pw=Math.ceil(left/wl);big.style.display='';big.textContent=pw.toLocaleString()+' '+G.pw;s2.textContent=wl+' '+(wl===1?G.wk:G.wl)+' \u00b7 '+left.toLocaleString()+' '+G.tg+' \u00b7 '+tw+' '+G.tw};
+calc();inp.onchange=()=>{S.gd=inp.value;save();calc()};H.appendChild(box)}
+rows.forEach(([b,cs,n])=>{if(b in GR){const g=document.createElement('div');g.className='pgl';g.textContent=(GN[S.lg]||GN.en)[GR[b]];L.appendChild(g)}
+const x=document.createElement('button');x.className='pb'+(n===cs.length?' done':'');const a=document.createElement('span');a.textContent=nm(b);const br=document.createElement('div');br.className='pbar';const i=document.createElement('i');i.style.width=(n/cs.length*100)+'%';br.appendChild(i);const sm=document.createElement('small');sm.textContent=n+'/'+cs.length;x.appendChild(a);x.appendChild(br);x.appendChild(sm);
+x.onclick=()=>{$('pp').classList.remove('on');S.b=b;S.c=cs.find(c=>!S.rd[rk(b,c)])||cs[0];render();scrollTo(0,0)};L.appendChild(x)});
+$('pp').scrollTop=0;$('pp').classList.add('on')}
+$('pr').onclick=ppo;
 $('bmb').onclick=bpo;$('bpc').onclick=()=>$('bp').classList.remove('on');
 sc.onclick=dclose;$('cl').onclick=()=>$('sheet').classList.remove('on');
 $('bs').onchange=grid;
