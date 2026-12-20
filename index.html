@@ -30,7 +30,7 @@ h1{margin:0 0 48px;font-weight:900;text-align:center;text-transform:uppercase;wh
 h1 span{display:inline-block;background:var(--tg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .flow{margin:0;line-height:1.7;letter-spacing:-.003em}
 span.v{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-span.v.h{background:var(--hl);color:var(--hf,inherit)}
+span.v.h{background:var(--hl);color:var(--hf,inherit)}.wj{color:var(--wj)}
 sup{font-size:.58em;color:var(--mut);opacity:.55;margin-right:3px;font-weight:500}
 nav{display:flex;justify-content:space-between;margin-top:28px}
 .pl{margin:44px 0 24px;text-align:center;color:var(--mut);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:color .15s}
@@ -166,9 +166,9 @@ const RUB=['Бытие','Исход','Левит','Числа','Второзак
 const NM={es:Object.fromEntries(EB.map((b,i)=>[b,ESB[i]])),ru:Object.fromEntries(EB.map((b,i)=>[b,RUB[i]]))};
 const UI={en:{p:'← Previous',n:'Next →',bh:'Bookmarked verses',bx:'Tap any verse while reading to bookmark it. Your marked verses will show up here.'},es:{p:'← Anterior',n:'Siguiente →',bh:'Versículos marcados',bx:'Toca cualquier versículo mientras lees para marcarlo. Tus versículos marcados aparecerán aquí.'},ru:{p:'← Назад',n:'Далее →',bh:'Закладки',bx:'Нажмите на любой стих во время чтения, чтобы добавить его в закладки. Отмеченные стихи появятся здесь.'}};
 const $=id=>document.getElementById(id);
-let B=SAMPLE,S={b:'Psalms',c:'23',fs:20,th:'',hl:{},bm:[]};
+let B=SAMPLE,S={b:'Psalms',c:'23',fs:20,th:'',hl:{},bm:[],rl:'red'};
 try{const t=localStorage.getItem('pbtext');if(t)B=JSON.parse(t)}catch(e){}
-try{Object.assign(S,JSON.parse(localStorage.getItem('pb')||'{}'))}catch(e){}
+try{Object.assign(S,JSON.parse(localStorage.getItem('pb')||'{}'))}catch(e){}S.rl='theme';
 let EN=B;if(S.lg&&TX[S.lg])B=TX[S.lg];else S.lg='en';
 const u=()=>UI[S.lg]||UI.en,nm=b=>(NM[S.lg]||{})[b]||b;
 function cn(b,c){return c}
@@ -179,7 +179,7 @@ function valid(){if(!B[S.b]){S.b=books()[0]}if(!B[S.b][S.c]){S.c=chaps(S.b)[0]}}
 const G=(a,b,c)=>'linear-gradient(180deg,'+a+','+b+' 55%,'+c+')';
 const MC={red:[[G('#f4b6a8','#eb9aa0','#e48fae'),'#4a1b17'],[G('#a65a50','#9a5060','#8a4a68'),'#fff0ee']],orange:[[G('#f8cf9a','#f2b07f','#ec9a7a'),'#4a2a0c'],[G('#a8703f','#9e5f43','#8e5048'),'#fff3e6']],yellow:[[G('#f7e59a','#f2cf7c','#edb873'),'#453707'],[G('#9e8738','#97713a','#8c5f3c'),'#fff8de']],green:[[G('#cfe6b4','#a9d4ae','#8fc6b7'),'#1d3d20'],[G('#5f8250','#4f7a5e','#3f6f6a'),'#eaf6ea']],blue:[[G('#b9dcef','#a5c2ea','#a7aee6'),'#16304d'],[G('#4f7c9e','#52689e','#5a5a9a'),'#e9f1fb']],purple:[[G('#e1c3e8','#c7b2e8','#aab0e6'),'#2e1f50'],[G('#7c5f9e','#6a5f9e','#5a649a'),'#f1ecfb']],pink:[[G('#f6c3d4','#eeb0c9','#e3a9d9'),'#4a1a2f'],[G('#a85a78','#9a5682','#87578e'),'#fdebf2']]};
 const VT={red:[G('#ef4444','#e11d48','#db2777'),G('#f87171','#fb7185','#f472b6')],orange:[G('#fb923c','#f97316','#ef4444'),G('#fdba74','#fb923c','#f87171')],yellow:[G('#eab308','#f59e0b','#f97316'),G('#fde047','#facc15','#fb923c')],green:[G('#22c55e','#16a34a','#0d9488'),G('#86efac','#4ade80','#2dd4bf')],blue:[G('#3b82f6','#2563eb','#6366f1'),G('#93c5fd','#60a5fa','#818cf8')],purple:[G('#a855f7','#8b5cf6','#6366f1'),G('#d8b4fe','#c084fc','#a78bfa')],pink:[G('#ec4899','#db2777','#c026d3'),G('#f9a8d4','#f472b6','#e879f9')]};
-function theme(){const r=document.documentElement;S.th?r.setAttribute('data-theme',S.th):r.removeAttribute('data-theme');const dk=S.th==='dark'||(!S.th&&matchMedia('(prefers-color-scheme:dark)').matches),c=MC[S.mc]||MC.red;r.style.setProperty('--mb',c[0][0]);r.style.setProperty('--mf',c[0][1]);const vk=MC[S.mc]?S.mc:'red';r.style.setProperty('--tg',VT[vk][dk?1:0].replace('180deg','90deg'));r.style.setProperty('--hl',c[0][0].match(/#[0-9a-f]{6}/gi)[1]);r.style.setProperty('--hf',c[0][1]);const tc=dk?'#0d0e10':'#ffffff';document.querySelectorAll('meta[name="theme-color"]').forEach(x=>{x.removeAttribute('media');x.setAttribute('content',tc)})}
+function theme(){const r=document.documentElement;S.th?r.setAttribute('data-theme',S.th):r.removeAttribute('data-theme');const dk=S.th==='dark'||(!S.th&&matchMedia('(prefers-color-scheme:dark)').matches),c=MC[S.mc]||MC.red;r.style.setProperty('--mb',c[0][0]);r.style.setProperty('--mf',c[0][1]);const vk=MC[S.mc]?S.mc:'red';r.style.setProperty('--tg',VT[vk][dk?1:0].replace('180deg','90deg'));r.style.setProperty('--hl',c[0][0].match(/#[0-9a-f]{6}/gi)[1]);r.style.setProperty('--hf',c[0][1]);r.style.setProperty('--wj',VT[vk][dk?1:0].match(/#[0-9a-f]{6}/gi)[1]);const tc=dk?'#0d0e10':'#ffffff';document.querySelectorAll('meta[name="theme-color"]').forEach(x=>{x.removeAttribute('media');x.setAttribute('content',tc)})}
 function render(){
   valid();theme();$('lg').textContent=S.lg.toUpperCase();document.documentElement.lang=S.lg;
   const m=$('m');m.style.fontSize='18px';m.innerHTML='';LAST=null;sec(S.b,S.c);fill();save();
@@ -191,11 +191,14 @@ function sec(b,c){const m=$('m'),w=document.createElement('section');w.className
     const k=b+' '+c+':'+(i+1),p=document.createElement('span');
     p.className='v'+(S.hl[k]?' h':'');p.id='v'+(i+1);
     const s=document.createElement('sup');s.textContent=i+1;
-    p.appendChild(s);p.appendChild(document.createTextNode(t));
+    p.appendChild(s);vt(p,b,c,i+1,t);
     p.onclick=()=>{S.hl[k]?delete S.hl[k]:S.hl[k]=1;p.classList.toggle('h');save()};
     fl.appendChild(p);fl.appendChild(document.createTextNode(' '))});
   w.appendChild(fl);{S.rd=S.rd||{};const k=rk(b,c),mk=document.createElement('button');mk.className='mk';const sy=()=>{const on=!!S.rd[k];mk.classList.toggle('on',on);mk.textContent='✓';mk.setAttribute('aria-label',(PRT[S.lg]||PRT.en)[on?3:2]);mk.setAttribute('aria-pressed',String(on))};sy();mk.onclick=()=>{S.rd[k]?delete S.rd[k]:S.rd[k]=Date.now();save();sy()};w.appendChild(mk)}w.dataset.b=b;w.dataset.c=c;m.appendChild(w);fit1(h);LAST=[b,c];
 }
+function vt(p,b,c,n,t){while(p.childNodes.length>1)p.removeChild(p.lastChild);const r=S.rl&&S.lg==='en'&&RL&&RL[b]&&RL[b][c]&&RL[b][c][n];if(!r){p.appendChild(document.createTextNode(t));return}let q=0;for(const[a,e]of r){if(a>q)p.appendChild(document.createTextNode(t.slice(q,a)));const w=document.createElement('span');w.className='wj';w.textContent=t.slice(a,e);p.appendChild(w);q=e}if(q<t.length)p.appendChild(document.createTextNode(t.slice(q)))}
+function rlp(){document.querySelectorAll('#m section.ch').forEach(w=>{const b=w.dataset.b,c=w.dataset.c;if(!B[b]||!B[b][c])return;w.querySelectorAll('span.v').forEach(p=>{const n=+p.id.slice(1),t=B[b][c][n-1];if(t)vt(p,b,c,n,t)})})}
+let RL=null,RLG=0;function wrl(){if(RL||RLG||!S.rl)return;RLG=1;fetch('rl.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RL=d;rlp()}).catch(()=>{RLG=0})}
 function fit(){document.querySelectorAll('#m h1').forEach(fit1)}
 function fit1(h){const s=h&&h.firstChild;if(!s)return;const W=h.clientWidth*.45,n=s.textContent.length;if(n<2||!W)return;let ls=0;for(let fs=14;fs<=22;fs++){h.style.fontSize=fs+'px';s.style.letterSpacing='0';s.style.marginRight='0';const w=s.getBoundingClientRect().width;ls=Math.max(0,(W-w)/(n-1));if(ls<=.3*fs)break}s.style.letterSpacing=ls+'px';s.style.marginRight=(-ls)+'px'}
 addEventListener('resize',fit);
@@ -303,7 +306,7 @@ $('ff').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
 $('rs').onclick=()=>{try{localStorage.removeItem('pbtext')}catch(e){}B=EN=SAMPLE;S.lg='en';S.b='Psalms';S.c='23';render();$('sheet').classList.remove('on')};
 const LDG='<p class="small" style="text-align:center;margin-top:40vh">…</p>',SRC={en:'bsb.json',es:'es.json',ru:'ru.json'},LD={},GOT={};
 function want(l){if(GOT[l])return;GOT[l]=1;fetch(SRC[l]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(l==='en')EN=d;else TX[l]=d;LD[l]=1;if(S.lg===l){B=d;render();if(dr.classList.contains('on'))dl()}}).catch(()=>{GOT[l]=0;LD[l]=1;if(S.lg===l){B=l==='en'?EN:TX[l];render()}})}
-theme();$('m').innerHTML=LDG;want(S.lg);
+theme();$('m').innerHTML=LDG;want(S.lg);wrl();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
